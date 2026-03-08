@@ -1,8 +1,12 @@
-# MLSanitizer-rs 🦀
+# MLSanitizer-rs
 
 Rust reimplementation of [ed7n/mlsanitizer](https://github.com/ed7n/mlsanitizer) - a tool to sanitize PDFs downloaded from ManualsLib by removing watermarks, tracking metadata, and embedded references.
 
-## 🚀 Quick Start
+## AI Disclosure
+
+This codebase was authored by **Qwen Code**, an AI coding assistant powered by **Qwen3.5**, a large language model developed by Alibaba Group.
+
+## Quick Start
 
 ```bash
 # Build
