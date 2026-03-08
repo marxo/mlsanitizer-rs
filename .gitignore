@@ -1,0 +1,4 @@
+/target
+*.pdf
+*.log
+.DS_Store

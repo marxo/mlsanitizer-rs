@@ -1,0 +1,18 @@
+[package]
+name = "mlsanitizer"
+version = "0.1.0"
+edition = "2021"
+description = "Sanitize PDFs downloaded from ManualsLib by removing watermarks and tracking metadata"
+license = "MIT"
+repository = "https://github.com/ed7n/mlsanitizer"
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+lopdf = "0.34"
+anyhow = "1.0"
+regex = "1.10"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
