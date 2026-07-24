@@ -4,7 +4,7 @@ Rust reimplementation of [ed7n/mlsanitizer](https://github.com/ed7n/mlsanitizer)
 
 ## AI Disclosure
 
-This codebase was authored by **Qwen Code**, an AI coding assistant powered by **Qwen3.5**, a large language model developed by Alibaba Group.
+This codebase was co-authored by **Qwen Code**, an AI coding assistant powered by **Qwen3.5**, a large language model developed by Alibaba Group, and Hy3 by Tencent.
 
 ## Quick Start
 

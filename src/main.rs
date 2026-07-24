@@ -3,8 +3,6 @@ use std::path::PathBuf;
 
 mod sanitizer;
 
-use sanitizer::Sanitizer;
-
 #[derive(Parser, Debug)]
 #[command(author, version, about, long_about = None)]
 struct Args {
@@ -18,14 +16,18 @@ struct Args {
     verbose: bool,
 }
 
-fn generate_output_path(input: &PathBuf, output_dir: Option<&PathBuf>) -> PathBuf {
-    let stem = input.file_stem().unwrap().to_string_lossy();
+fn generate_output_path(input: &PathBuf, output_dir: Option<&PathBuf>) -> anyhow::Result<PathBuf> {
+    let stem = input
+        .file_stem()
+        .ok_or_else(|| anyhow::anyhow!("input has no filename: {:?}", input))?
+        .to_string_lossy();
     let ext = input.extension().unwrap_or_default();
     let new_name = format!("{}-mlsanitized.{}", stem, ext.to_string_lossy());
-    match output_dir {
+    let out = match output_dir {
         Some(dir) => dir.join(new_name),
         None => input.with_file_name(new_name),
-    }
+    };
+    Ok(out)
 }
 
 fn main() -> anyhow::Result<()> {
@@ -37,14 +39,19 @@ fn main() -> anyhow::Result<()> {
             continue;
         }
 
-        let output_file = generate_output_path(input_file, args.output_dir.as_ref());
+        let output_file = match generate_output_path(input_file, args.output_dir.as_ref()) {
+            Ok(p) => p,
+            Err(e) => {
+                eprintln!("Failed to process {:?}: {}", input_file, e);
+                continue;
+            }
+        };
 
         if args.verbose {
             eprintln!("Processing: {:?}", input_file);
         }
 
-        let mut sanitizer = Sanitizer::new();
-        if let Err(e) = sanitizer.sanitize(input_file, &output_file) {
+        if let Err(e) = sanitizer::sanitize(input_file, &output_file) {
             eprintln!("Failed to process {:?}: {}", input_file, e);
             continue;
         }
